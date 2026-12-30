@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오메가 마스터 시계 도감 · 2,602</title>
+<meta name="theme-color" content="#9e1923">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="오메가 도감">
+<script src="omega-data.js"></script>
+<style>
+:root{
+  --bg:#faf8f3;
+  --surface:#ffffff;
+  --mat:#f1ede4;
+  --ink:#1b1916;
+  --sub:#6c665b;
+  --line:#e3ddd0;
+  --accent:#9e1923;
+  --accent-soft:#f9ecee;
+  --shadow:0 8px 28px rgba(27,25,22,.07);
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#131210;
+    --surface:#1d1b18;
+    --mat:#25221e;
+    --ink:#f1ede4;
+    --sub:#a59e91;
+    --line:#34302a;
+    --accent:#e86f77;
+    --accent-soft:#2d1d1f;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;line-height:1.45;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
+[hidden]{display:none!important}
+
+/* Top Brand Bar */
+.brandbar{position:sticky;top:0;z-index:30;background:rgba(250,248,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.brandbar{background:rgba(19,18,16,.92)}}
+.brandbar-in{max-width:1180px;margin:0 auto;padding:0 14px;display:flex;gap:18px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.brandbar-in::-webkit-scrollbar{display:none}
+.btab{padding:13px 2px;font-size:14px;font-weight:700;white-space:nowrap;border-bottom:2.5px solid transparent;color:var(--sub)}
+.btab.active{color:var(--ink);border-color:var(--accent)}
+.btab span{font-weight:500;font-size:12px;margin-left:3px;opacity:.75}
+.btab:disabled{opacity:.48;cursor:default}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 72px}
+
+/* Hero Header */
+.hero{padding:22px 0 16px}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.hero h1{margin:0;font-family:Georgia,"AppleMyungjo","Batang",serif;font-size:28px;letter-spacing:-.02em;line-height:1.18}
+.hero-sub{margin:6px 0 14px;font-size:13.5px;color:var(--sub)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600}
+.stat b{color:var(--accent)}
+.search-box{position:relative;max-width:520px}
+.search-box input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 14px 0 38px;font-size:14.5px;outline:none;box-shadow:0 2px 10px rgba(0,0,0,.02)}
+.search-box input:focus{border-color:var(--accent)}
+.search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.55;font-size:15px}
+
+/* Family Grid */
+.fam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-top:8px}
+@media(min-width:760px){.fam-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}}
+.fam-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s}
+.fam-card:active{transform:scale(.98)}
+.fam-img-wrap{position:relative;aspect-ratio:1/1;background:var(--mat);overflow:hidden}
+.fam-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.fam-badge{position:absolute;left:8px;top:8px;background:rgba(20,18,16,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.fam-cnt{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1b1916;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
+.fam-body{padding:11px 12px 13px}
+.fam-title{font-family:Georgia,"AppleMyungjo",serif;font-size:17px;font-weight:700;margin:0}
+.fam-meta{font-size:12px;color:var(--sub);margin-top:2px}
+.fam-stars{color:var(--accent);font-size:11.5px;letter-spacing:1px;margin-top:4px}
+
+/* Detail View */
+.detail-top{display:flex;align-items:center;gap:10px;padding:16px 0 8px}
+.back-btn{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;flex-shrink:0}
+.detail-title{margin:0;font-family:Georgia,"AppleMyungjo",serif;font-size:23px;line-height:1.15}
+.detail-desc{font-size:13px;color:var(--sub);margin:0 0 12px}
+
+.sub-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.sub-tabs::-webkit-scrollbar{display:none}
+.stab{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:600;white-space:nowrap}
+.stab b{font-weight:500;opacity:.65;margin-left:3px;font-size:11.5px}
+.stab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Verified Photo Strip */
+.photo-strip-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.sec-lbl{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.photo-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.photo-strip::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 148px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--mat);cursor:pointer}
+.pcard img{width:100%;height:148px;object-fit:cover;display:block}
+.pcard-info{padding:7px 8px;background:var(--surface)}
+.pcard-title{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-sub{font-size:10.5px;color:var(--sub);margin-top:1px}
+
+/* Controls & List */
+.list-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 10px;flex-wrap:wrap}
+.list-title{font-size:15px;font-weight:800}
+.list-title span{font-size:12.5px;color:var(--sub);font-weight:500;margin-left:4px}
+.sort-sel{height:34px;border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:0 10px;font-size:12.5px;font-weight:600}
+
+.row-list{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:760px){.row-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.row-card{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
+.row-thumb{width:54px;height:54px;border-radius:10px;background:var(--mat);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--sub);text-align:center}
+.row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row-main{flex:1;min-width:0}
+.row-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.row-ref{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-yr{font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
+.row-name{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.row-tags{font-size:11.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:8px}
+.row-price{font-size:12.5px;font-weight:800}
+.row-price.none{color:var(--sub);font-weight:500}
+.row-link{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:var(--accent-soft);flex-shrink:0;white-space:nowrap}
+
+.more-btn{display:block;width:100%;margin-top:14px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:700;text-align:center}
+
+/* Search Result View */
+.search-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 12px}
+.clear-btn{font-size:12.5px;font-weight:700;color:var(--accent)}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(15,14,12,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.lb-card{background:var(--surface);border-radius:18px;max-width:440px;width:100%;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.lb-img{position:relative;aspect-ratio:1/1;background:var(--mat)}
+.lb-img img{width:100%;height:100%;object-fit:contain;display:block}
+.lb-close{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;font-size:20px;line-height:36px;text-align:center}
+.lb-body{padding:14px 16px 18px}
+.lb-body h3{margin:0;font-size:18px;font-family:Georgia,"AppleMyungjo",serif}
+.lb-meta{font-size:13px;color:var(--sub);margin-top:4px}
+.lb-price{font-size:15px;font-weight:800;color:var(--accent);margin-top:8px}
+
+.footnote{margin-top:24px;padding:12px 14px;border-radius:12px;background:var(--mat);font-size:12px;color:var(--sub);line-height:1.55}
+</style>
+</head>
+<body>
+
+<nav class="brandbar">
+  <div class="brandbar-in">
+    <button class="btab active">오메가<span>2,602</span></button>
+    <button class="btab" disabled>까르띠에<span>추후</span></button>
+    <button class="btab" disabled>롤렉스<span>추후</span></button>
+    <button class="btab" disabled>IWC<span>추후</span></button>
+    <button class="btab" disabled>그랜드세이코<span>추후</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- HOME VIEW -->
+  <section id="viewHome">
+    <div class="hero">
+      <div class="kicker">OMEGA MASTER CATALOGUE</div>
+      <h1>오메가 전체 도감</h1>
+      <p class="hero-sub">8대 계보 · 121개 하위 라인 · 총 2,602개 레퍼런스 DB 이식 완료.<br>아래에서 계보를 누르거나 번호·키워드로 바로 찾아보세요.</p>
+      <div class="stats">
+        <span class="stat"><b>8</b> 계보</span>
+        <span class="stat"><b>121</b> 하위 라인</span>
+        <span class="stat"><b>2,602</b> 모델</span>
+        <span class="stat"><b>28장</b> 실물 사진</span>
+      </div>
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input id="qInput" type="search" placeholder="예: 145.022, 아워 비전, 4878, 파이팬, 1972…">
+      </div>
+    </div>
+
+    <div id="famGrid" class="fam-grid"></div>
+    <div class="footnote">
+      <b>도감 안내</b> · <b>2,602개 전체 링크 활성화</b> + 검증된 실물 사진 <b>28장 내장</b>. 외부 이미지 차단 문제를 피하기 위해 실물 사진은 도감 안에 직접 담았고, 모든 카드의 링크 버튼(TOKEI INDEX ↗ · Chrono24 ↗ · 파이어키즈 ↗ 등)을 누르면 해당 레퍼런스의 실제 페이지가 새 탭으로 바로 열립니다.
+    </div>
+  </section>
+
+  <!-- SEARCH VIEW -->
+  <section id="viewSearch" hidden>
+    <div class="hero" style="padding-bottom:8px">
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input id="qInput2" type="search" placeholder="번호·이름·색상·연도 검색">
+      </div>
+    </div>
+    <div class="search-head">
+      <div id="searchTitle" class="list-title"></div>
+      <button id="clearSearch" class="clear-btn">← 계보 목록</button>
+    </div>
+    <div id="searchList" class="row-list"></div>
+    <button id="searchMore" class="more-btn" hidden>더 보기</button>
+  </section>
+
+  <!-- DETAIL VIEW -->
+  <section id="viewDetail" hidden>
+    <div class="detail-top">
+      <button id="backHome" class="back-btn">← 계보</button>
+      <h2 id="detailTitle" class="detail-title"></h2>
+    </div>
+    <p id="detailDesc" class="detail-desc"></p>
+    <div id="subTabs" class="sub-tabs"></div>
+
+    <div id="photoStripWrap" class="photo-strip-wrap" hidden>
+      <div class="sec-lbl"><span>📸 검증된 실물 사진 (눌러서 크게 보기)</span><span id="photoCnt"></span></div>
+      <div id="photoStrip" class="photo-strip"></div>
+    </div>
+
+    <div class="list-bar">
+      <div id="listTitle" class="list-title"></div>
+      <select id="sortSel" class="sort-sel">
+        <option value="yr_asc">출시 오래된 순</option>
+        <option value="yr_desc">최신순</option>
+        <option value="pr_asc">낮은 시세순</option>
+        <option value="pr_desc">높은 시세순</option>
+      </select>
+    </div>
+    <div id="rowList" class="row-list"></div>
+    <button id="rowMore" class="more-btn" hidden>더 보기</button>
+  </section>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" hidden>
+  <div class="lb-card">
+    <div class="lb-img">
+      <img id="lbImg" src="" alt="">
+      <button id="lbClose" class="lb-close">×</button>
+    </div>
+    <div class="lb-body">
+      <h3 id="lbTitle"></h3>
+      <div id="lbMeta" class="lb-meta"></div>
+      <div id="lbPrice" class="lb-price"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D = window.OMEGA_DATA;
+const FAM = D.fam;
+const SUB = D.sub;
+const ROWS = D.rows; // [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul]
+const SUB_PHOTOS = D.subPhotos || {};
+
+const SUB_MAP = {};
+SUB.forEach(s => SUB_MAP[s.k] = s);
+const BY_SUB = {};
+const BY_FAM = {};
+ROWS.forEach((row, i) => {
+  row._idx = i;
+  const s = row[0];
+  (BY_SUB[s] ||= []).push(row);
+  const f = SUB_MAP[s]?.f;
+  if (f) (BY_FAM[f] ||= []).push(row);
+});
+
+const SUB_BY_FAM = {};
+SUB.forEach(s => (SUB_BY_FAM[s.f] ||= []).push(s));
+
+// First local photo per subline (for thumbnails)
+function thumbForSub(s) {
+  const arr = SUB_PHOTOS[s];
+  return arr && arr.length ? arr[0].img : '';
+}
+function fmtPrice(p, pk) {
+  if (!p || p <= 0) return null;
+  const s = p >= 10000 ? (p/10000).toFixed(1) + '억' : p.toLocaleString('ko-KR') + '만 원';
+  return pk ? s + ' (' + pk + ')' : s;
+}
+
+const $ = id => document.getElementById(id);
+let curFam = null, curSub = null, curList = [], curShown = 0;
+let searchList = [], searchShown = 0;
+const PAGE = 50;
+
+function renderHome() {
+  const grid = $('famGrid');
+  grid.innerHTML = '';
+  FAM.forEach(f => {
+    const subs = SUB_BY_FAM[f.id] || [];
+    const cnt = (BY_FAM[f.id] || []).length;
+    const card = document.createElement('button');
+    card.className = 'fam-card';
+    card.innerHTML = `
+      <div class="fam-img-wrap">
+        <img src="${f.hero}" alt="${f.name}" loading="lazy">
+        <span class="fam-badge">${subs.length}개 갈래</span>
+        <span class="fam-cnt">${cnt.toLocaleString()}개</span>
+      </div>
+      <div class="fam-body">
+        <h2 class="fam-title">${f.name}</h2>
+        <div class="fam-meta">${f.yr}</div>
+        <div class="fam-stars">${f.star}</div>
+      </div>`;
+    card.onclick = () => openFamily(f.id);
+    grid.appendChild(card);
+  });
+}
+
+function showView(name) {
+  $('viewHome').hidden = name !== 'home';
+  $('viewSearch').hidden = name !== 'search';
+  $('viewDetail').hidden = name !== 'detail';
+  window.scrollTo({top: 0, behavior: 'instant'});
+}
+
+function openFamily(fid, skey) {
+  curFam = FAM.find(f => f.id === fid);
+  if (!curFam) return;
+  $('detailTitle').textContent = curFam.name;
+  $('detailDesc').textContent = curFam.d;
+  const subs = SUB_BY_FAM[fid] || [];
+  // Default to first subline that has photos, else first
+  curSub = skey || (subs.find(s => SUB_PHOTOS[s.k])?.k) || subs[0]?.k;
+
+  const tabs = $('subTabs');
+  tabs.innerHTML = '';
+  // Add "전체" tab
+  const allBtn = document.createElement('button');
+  allBtn.className = 'stab' + (curSub === '__all__' ? ' active' : '');
+  allBtn.innerHTML = `전체<b>${(BY_FAM[fid]||[]).length}</b>`;
+  allBtn.onclick = () => selectSub('__all__');
+  tabs.appendChild(allBtn);
+
+  subs.forEach(s => {
+    const cnt = (BY_SUB[s.k] || []).length;
+    const hasP = !!SUB_PHOTOS[s.k];
+    const b = document.createElement('button');
+    b.className = 'stab' + (curSub === s.k ? ' active' : '');
+    b.dataset.s = s.k;
+    b.innerHTML = `${hasP ? '📷 ' : ''}${s.name}<b>${cnt}</b>`;
+    b.onclick = () => selectSub(s.k);
+    tabs.appendChild(b);
+  });
+
+  showView('detail');
+  selectSub(curSub);
+}
+
+function selectSub(skey) {
+  curSub = skey;
+  document.querySelectorAll('#subTabs .stab').forEach(b => {
+    const isAll = !b.dataset.s && skey === '__all__';
+    b.classList.toggle('active', isAll || b.dataset.s === skey);
+  });
+
+  // Render verified photo strip
+  let photos = [];
+  if (skey === '__all__') {
+    (SUB_BY_FAM[curFam.id] || []).forEach(s => {
+      if (SUB_PHOTOS[s.k]) photos = photos.concat(SUB_PHOTOS[s.k]);
+    });
+  } else {
+    photos = SUB_PHOTOS[skey] || [];
+  }
+  const wrap = $('photoStripWrap');
+  if (photos.length) {
+    wrap.hidden = false;
+    $('photoCnt').textContent = photos.length + '장';
+    const strip = $('photoStrip');
+    strip.innerHTML = '';
+    photos.forEach(ph => {
+      const pc = document.createElement('div');
+      pc.className = 'pcard';
+      pc.innerHTML = `<img src="${ph.img}" alt="${ph.label}"><div class="pcard-info"><div class="pcard-title">${ph.label}</div><div class="pcard-sub">${ph.year} · ${ph.price}</div></div>`;
+      pc.onclick = () => openLightbox(ph);
+      strip.appendChild(pc);
+    });
+  } else {
+    wrap.hidden = true;
+  }
+
+  // Build rows
+  curList = skey === '__all__' ? [...(BY_FAM[curFam.id] || [])] : [...(BY_SUB[skey] || [])];
+  applySortAndRender(true);
+}
+
+function sortRows(arr, mode) {
+  arr.sort((a, b) => {
+    if (mode === 'yr_asc') return (a[8]||9999) - (b[8]||9999) || a[1].localeCompare(b[1]);
+    if (mode === 'yr_desc') return (b[8]||0) - (a[8]||0) || a[1].localeCompare(b[1]);
+    if (mode === 'pr_asc') return (a[10]||999999) - (b[10]||999999);
+    if (mode === 'pr_desc') return (b[10]||0) - (a[10]||0);
+    return 0;
+  });
+}
+
+function makeRowCard(row) {
+  const [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul] = row;
+  const subName = SUB_MAP[s]?.name || '';
+  const thumb = thumbForSub(s);
+  const priceText = fmtPrice(p, pk);
+  const tags = [c, m, z ? z+'mm' : '', cal ? 'Cal.'+cal : ''].filter(Boolean).join(' · ');
+
+  const card = document.createElement('div');
+  card.className = 'row-card';
+  const th = document.createElement('div');
+  th.className = 'row-thumb';
+  if (thumb) {
+    const im = document.createElement('img');
+    im.src = thumb; im.alt = r; im.loading = 'lazy';
+    th.appendChild(im);
+  } else {
+    th.textContent = (y || '') + '\n' + subName.slice(0, 2);
+  }
+  const main = document.createElement('div');
+  main.className = 'row-main';
+  main.innerHTML = `
+    <div class="row-top"><span class="row-ref">${r}</span><span class="row-yr">${yt || y}</span></div>
+    <div class="row-name">${n || subName}</div>
+    ${tags ? `<div class="row-tags">${tags}</div>` : `<div class="row-tags">${subName}</div>`}
+    <div class="row-foot">
+      <span class="row-price${priceText ? '' : ' none'}">${priceText || '시세 미확인'}</span>
+    </div>`;
+  const foot = main.querySelector('.row-foot');
+  if (u) {
+    const a = document.createElement('a');
+    a.className = 'row-link';
+    a.href = u;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = (ul || '바로 보기') + ' ↗';
+    foot.appendChild(a);
+  } else {
+    const tag = document.createElement('span');
+    tag.style.fontSize = '11px';
+    tag.style.color = 'var(--sub)';
+    tag.style.userSelect = 'text';
+    tag.textContent = ul || '참고 DB';
+    foot.appendChild(tag);
+  }
+  card.append(th, main);
+  return card;
+}
+
+function applySortAndRender(reset) {
+  if (reset) {
+    sortRows(curList, $('sortSel').value);
+    curShown = 0;
+    $('rowList').innerHTML = '';
+  }
+  const label = curSub === '__all__' ? curFam.name + ' 전체' : (SUB_MAP[curSub]?.name || '');
+  $('listTitle').innerHTML = `${label} <span>${curList.length.toLocaleString()}개</span>`;
+  const slice = curList.slice(curShown, curShown + PAGE);
+  slice.forEach(r => $('rowList').appendChild(makeRowCard(r)));
+  curShown += slice.length;
+  const more = $('rowMore');
+  more.hidden = curShown >= curList.length;
+  if (!more.hidden) more.textContent = `더 보기 (${curShown} / ${curList.length.toLocaleString()})`;
+}
+
+function runSearch(q) {
+  const norm = q.trim().toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  if (!norm) { showView('home'); return; }
+  searchList = ROWS.filter(row => {
+    const hay = (row[1] + row[2] + row[3] + (SUB_MAP[row[0]]?.name||'') + row[9] + row[7]).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+    return hay.includes(norm);
+  });
+  searchShown = 0;
+  $('searchList').innerHTML = '';
+  $('searchTitle').innerHTML = `"${q.trim()}" 검색 <span>${searchList.length.toLocaleString()}개</span>`;
+  $('qInput2').value = q;
+  showView('search');
+  appendSearch();
+}
+function appendSearch() {
+  const slice = searchList.slice(searchShown, searchShown + PAGE);
+  slice.forEach(r => $('searchList').appendChild(makeRowCard(r)));
+  searchShown += slice.length;
+  const more = $('searchMore');
+  more.hidden = searchShown >= searchList.length;
+  if (!more.hidden) more.textContent = `더 보기 (${searchShown} / ${searchList.length.toLocaleString()})`;
+}
+
+function openLightbox(ph) {
+  $('lbImg').src = ph.img;
+  $('lbTitle').textContent = ph.label;
+  $('lbMeta').textContent = `${ph.ref} · ${ph.year}`;
+  $('lbPrice').textContent = ph.price;
+  $('lightbox').hidden = false;
+}
+$('lbClose').onclick = () => $('lightbox').hidden = true;
+$('lightbox').onclick = e => { if (e.target === $('lightbox')) $('lightbox').hidden = true; };
+
+$('backHome').onclick = () => showView('home');
+$('clearSearch').onclick = () => { $('qInput').value = ''; showView('home'); };
+$('sortSel').onchange = () => applySortAndRender(true);
+$('rowMore').onclick = () => applySortAndRender(false);
+$('searchMore').onclick = appendSearch;
+
+let timer;
+$('qInput').oninput = e => {
+  clearTimeout(timer);
+  const v = e.target.value;
+  if (!v.trim()) return;
+  timer = setTimeout(() => runSearch(v), 220);
+};
+$('qInput2').oninput = e => {
+  clearTimeout(timer);
+  const v = e.target.value;
+  if (!v.trim()) { $('qInput').value = ''; showView('home'); return; }
+  timer = setTimeout(() => runSearch(v), 220);
+};
+
+renderHome();
+</script>
+</body>
+</html>
