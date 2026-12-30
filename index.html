@@ -118,6 +118,8 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 .row-card{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
 .row-thumb{width:54px;height:54px;border-radius:10px;background:var(--mat);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--sub);text-align:center}
 .row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.row-thumb.has-photo{cursor:pointer;border:1px solid var(--line)}
+.row-thumb.has-photo:active{transform:scale(.96)}
 .row-main{flex:1;min-width:0}
 .row-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .row-ref{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,7 +174,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
         <span class="stat"><b>8</b> 계보</span>
         <span class="stat"><b>121</b> 하위 라인</span>
         <span class="stat"><b>2,602</b> 모델</span>
-        <span class="stat"><b>28장</b> 실물 사진</span>
+        <span class="stat"><b>45장</b> 실물 사진</span>
       </div>
       <div class="search-box">
         <span class="search-ico">🔍</span>
@@ -182,7 +184,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 
     <div id="famGrid" class="fam-grid"></div>
     <div class="footnote">
-      <b>도감 안내</b> · <b>2,602개 전체 링크 활성화</b> + 검증된 실물 사진 <b>28장 내장</b>. 외부 이미지 차단 문제를 피하기 위해 실물 사진은 도감 안에 직접 담았고, 모든 카드의 링크 버튼(TOKEI INDEX ↗ · Chrono24 ↗ · 파이어키즈 ↗ 등)을 누르면 해당 레퍼런스의 실제 페이지가 새 탭으로 바로 열립니다.
+      <b>도감 안내</b> · <b>2,602개 전체 링크 활성화</b> + 검증된 실물 사진 <b>45장 내장</b>. 외부 이미지 차단 문제를 피하기 위해 실물 사진은 도감 안에 직접 담았고, 모든 카드의 링크 버튼(TOKEI INDEX ↗ · Chrono24 ↗ · 파이어키즈 ↗ 등)을 누르면 해당 레퍼런스의 실제 페이지가 새 탭으로 바로 열립니다.
     </div>
   </section>
 
@@ -251,6 +253,7 @@ const FAM = D.fam;
 const SUB = D.sub;
 const ROWS = D.rows; // [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul]
 const SUB_PHOTOS = D.subPhotos || {};
+const ROW_PHOTOS = D.rowPhotos || {}; // row[12] URL → local per-row thumbnail
 
 const SUB_MAP = {};
 SUB.forEach(s => SUB_MAP[s.k] = s);
@@ -266,6 +269,12 @@ ROWS.forEach((row, i) => {
 
 const SUB_BY_FAM = {};
 SUB.forEach(s => (SUB_BY_FAM[s.f] ||= []).push(s));
+
+const SUBS_WITH_ROW_PHOTOS = {};
+ROWS.forEach(row => { if (ROW_PHOTOS[row[12]]) SUBS_WITH_ROW_PHOTOS[row[0]] = true; });
+function hasPhotosForSub(skey) {
+  return !!(SUB_PHOTOS[skey]?.length || SUBS_WITH_ROW_PHOTOS[skey]);
+}
 
 // First local photo per subline (for thumbnails)
 function thumbForSub(s) {
@@ -321,7 +330,7 @@ function openFamily(fid, skey) {
   $('detailDesc').textContent = curFam.d;
   const subs = SUB_BY_FAM[fid] || [];
   // Default to first subline that has photos, else first
-  curSub = skey || (subs.find(s => SUB_PHOTOS[s.k])?.k) || subs[0]?.k;
+  curSub = skey || (subs.find(s => hasPhotosForSub(s.k))?.k) || subs[0]?.k;
 
   const tabs = $('subTabs');
   tabs.innerHTML = '';
@@ -334,7 +343,7 @@ function openFamily(fid, skey) {
 
   subs.forEach(s => {
     const cnt = (BY_SUB[s.k] || []).length;
-    const hasP = !!SUB_PHOTOS[s.k];
+    const hasP = hasPhotosForSub(s.k);
     const b = document.createElement('button');
     b.className = 'stab' + (curSub === s.k ? ' active' : '');
     b.dataset.s = s.k;
@@ -398,7 +407,8 @@ function sortRows(arr, mode) {
 function makeRowCard(row) {
   const [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul] = row;
   const subName = SUB_MAP[s]?.name || '';
-  const thumb = thumbForSub(s);
+  const rowPhoto = ROW_PHOTOS[u] || '';
+  const thumb = rowPhoto || thumbForSub(s);
   const priceText = fmtPrice(p, pk);
   const tags = [c, m, z ? z+'mm' : '', cal ? 'Cal.'+cal : ''].filter(Boolean).join(' · ');
 
@@ -410,6 +420,10 @@ function makeRowCard(row) {
     const im = document.createElement('img');
     im.src = thumb; im.alt = r; im.loading = 'lazy';
     th.appendChild(im);
+    if (rowPhoto) {
+      th.classList.add('has-photo');
+      th.onclick = () => openLightbox({img: rowPhoto, label: `${r}${n ? ' · ' + n : ''}`, ref: r, year: yt || String(y || ''), price: priceText || '시세 미확인'});
+    }
   } else {
     th.textContent = (y || '') + '\n' + subName.slice(0, 2);
   }
