@@ -320,7 +320,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
    데이터 형식 (omega-data.js / rolex-data.js 공통):
      { fam:[{id,name,star,yr,d,hero,no?}], sub:[{id,k,f,name,yr,mv,sz,wr,ft,ca}],
        rows:[[s,r,n,c,m,b,z,cal,y,yt,p,pk,u,ul, u2?,ul2?,lo?,q?,yk?,ck?,ph?]],
-       subPhotos:{subKey:[{img,label,ref,year,price}]}, rowPhotos:{url:'img/...jpg'} }
+       subPhotos:{subKey:[{img,label,ref,year,price}]}, rowPhotos:{url:'img/...jpg'}, refPhotos:{ref:'img/...jpg'}? }
    ============================================================================ */
 
 const $ = id => document.getElementById(id);
@@ -448,8 +448,8 @@ function setTagFilter(k) {
   }
 }
 
-function photoOf(rowPhotos, row) {
-  return rowPhotos[row[12]] || (row[14] ? (rowPhotos[row[14]] || '') : '') || '';
+function photoOf(rowPhotos, row, refPhotos) {
+  return rowPhotos[row[12]] || (row[14] ? (rowPhotos[row[14]] || '') : '') || (refPhotos && refPhotos[row[1]]) || '';
 }
 function photoUrls(rowPhotos, row) {
   const out = [];
@@ -461,7 +461,7 @@ function photoUrls(rowPhotos, row) {
 function buildBrand(def) {
   const d = def.data || {};
   const fam = d.fam || [], sub = d.sub || [], rows = d.rows || [];
-  const subPhotos = d.subPhotos || {}, rowPhotos = d.rowPhotos || {};
+  const subPhotos = d.subPhotos || {}, rowPhotos = d.rowPhotos || {}, refPhotos = d.refPhotos || {};
   const subMap = {}, subByFam = {}, bySub = {}, byFam = {}, subsWithRowPhotos = {};
   sub.forEach(s => {
     subMap[s.k] = s;
@@ -471,7 +471,7 @@ function buildBrand(def) {
     (bySub[row[0]] = bySub[row[0]] || []).push(row);
     const sf = subMap[row[0]];
     if (sf) (byFam[sf.f] = byFam[sf.f] || []).push(row);
-    if (photoOf(rowPhotos, row)) subsWithRowPhotos[row[0]] = true;
+    if (photoOf(rowPhotos, row, refPhotos)) subsWithRowPhotos[row[0]] = true;
   });
   let subPhotoCount = 0;
   Object.keys(subPhotos).forEach(k => { subPhotoCount += (subPhotos[k] || []).length; });
@@ -482,6 +482,8 @@ function buildBrand(def) {
       const p = rowPhotos[u];
       if (p && !seen[p]) { seen[p] = true; rowPhotoCount++; }
     });
+    const rp2 = refPhotos[row[1]];
+    if (rp2 && !seen[rp2]) { seen[rp2] = true; rowPhotoCount++; }
   });
   // ★ 인기 / 💎 희귀·한정 태그 인덱스 (ref 기준 + 행 메모 키워드)
   const td = tagDefFor(def.id);
@@ -503,7 +505,7 @@ function buildBrand(def) {
     }
   });
   return {
-    def, fam, sub, rows, subPhotos, rowPhotos, subMap, subByFam, bySub, byFam,
+    def, fam, sub, rows, subPhotos, rowPhotos, refPhotos, subMap, subByFam, bySub, byFam,
     subsWithRowPhotos, subPhotoCount, rowPhotoCount,
     photoCount: subPhotoCount + rowPhotoCount,
     td, subPop, subRare, famPop, famRare, popCount, rareCount,
@@ -751,7 +753,7 @@ function makeRowCard(row) {
   const y = row[8], yt = row[9], p = row[10], pk = row[11], u = row[12], ul = row[13];
   const u2 = row[14], ul2 = row[15];
   const subName = (brand.subMap[s] && brand.subMap[s].name) || '';
-  const rowPhoto = photoOf(brand.rowPhotos, row);
+  const rowPhoto = photoOf(brand.rowPhotos, row, brand.refPhotos);
   const thumb = rowPhoto || thumbForSub(s);
   const priceText = fmtPrice(p, pk);
   const size = z ? (/(mm|cm)$/i.test(String(z)) ? z : z + 'mm') : '';
