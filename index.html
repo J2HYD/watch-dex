@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>시계 마스터 도감 · 오메가 · 롤렉스 · 까르띠에</title>
+<title>시계 마스터 도감 · 오메가 · 롤렉스 · 까르띠에 · 그랜드세이코</title>
 <meta name="theme-color" id="themeColor" content="#9e1923">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -15,6 +15,7 @@
 <script src="omega-data.js"></script>
 <script src="rolex-data.js"></script>
 <script src="cartier-data.js"></script>
+<script src="gs-data.js"></script>
 <style>
 :root{
   --bg:#faf8f3;
@@ -40,11 +41,13 @@
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
 }
-/* 브랜드별 포인트 컬러 (오메가 레드 / 롤렉스 그린 / 까르띠에 보르도) */
+/* 브랜드별 포인트 컬러 (오메가 레드 / 롤렉스 그린 / 까르띠에 보르도 / 그랜드세이코 미드나이트 네이비) */
 :root[data-brand="rolex"]{--accent:#1a6b45;--accent-soft:#e9f4ee}
 @media(prefers-color-scheme:dark){:root[data-brand="rolex"]{--accent:#62c48c;--accent-soft:#1b2b21}}
 :root[data-brand="cartier"]{--accent:#7c1d26;--accent-soft:#f7eaec}
 @media(prefers-color-scheme:dark){:root[data-brand="cartier"]{--accent:#d46a76;--accent-soft:#2d1c1f}}
+:root[data-brand="gs"]{--accent:#1b3a63;--accent-soft:#e8eef6}
+@media(prefers-color-scheme:dark){:root[data-brand="gs"]{--accent:#7aa5e0;--accent-soft:#182433}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;line-height:1.45;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -284,8 +287,15 @@ const BRANDS = [
     placeholder: '예: WSTA0041, 탱크, 산토스, 발롱 블루, 78087…',
     linksHint: 'TOKEI INDEX ↗ · 빈티지워치 ↗ · 스위트로드 ↗ · 파이어키즈 ↗ 등',
   },
+  {
+    id: 'gs', label: '그랜드세이코', data: window.GS_DATA,
+    kicker: 'GRAND SEIKO MASTER CATALOGUE', title: '그랜드세이코 전체 도감',
+    theme: '#1b3a63',
+    placeholder: '예: SBGA211, 44GS, 스프링 드라이브, J14070, 5722-9990…',
+    linksHint: 'The Seiko Guy ↗ · TOKEI INDEX ↗ · 스위트로드 ↗ · 파이어키즈 ↗ 등',
+  },
 ];
-const SOON_BRANDS = ['IWC', '그랜드세이코'];
+const SOON_BRANDS = ['IWC'];
 
 /* ── 현재 브랜드 인덱스 ─────────────────────────────────────────────────── */
 let brand = null;
