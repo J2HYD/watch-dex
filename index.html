@@ -1,18 +1,19 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-brand="omega">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>오메가 마스터 시계 도감 · 2,602</title>
-<meta name="theme-color" content="#9e1923">
+<title>시계 마스터 도감 · 오메가 · 롤렉스</title>
+<meta name="theme-color" id="themeColor" content="#9e1923">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="오메가 도감">
+<meta name="apple-mobile-web-app-title" content="시계 도감">
 <script src="omega-data.js"></script>
+<script src="rolex-data.js"></script>
 <style>
 :root{
   --bg:#faf8f3;
@@ -38,6 +39,9 @@
     --shadow:0 10px 30px rgba(0,0,0,.35);
   }
 }
+/* 브랜드별 포인트 컬러 (오메가 레드 / 롤렉스 그린) */
+:root[data-brand="rolex"]{--accent:#1a6b45;--accent-soft:#e9f4ee}
+@media(prefers-color-scheme:dark){:root[data-brand="rolex"]{--accent:#62c48c;--accent-soft:#1b2b21}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;line-height:1.45;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
@@ -45,7 +49,7 @@ button,input,select{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 [hidden]{display:none!important}
 
-/* Top Brand Bar */
+/* Top Brand Switcher Bar */
 .brandbar{position:sticky;top:0;z-index:30;background:rgba(250,248,243,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 @media(prefers-color-scheme:dark){.brandbar{background:rgba(19,18,16,.92)}}
 .brandbar-in{max-width:1180px;margin:0 auto;padding:0 14px;display:flex;gap:18px;align-items:center;overflow-x:auto;scrollbar-width:none}
@@ -77,6 +81,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 .fam-card:active{transform:scale(.98)}
 .fam-img-wrap{position:relative;aspect-ratio:1/1;background:var(--mat);overflow:hidden}
 .fam-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.fam-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--sub);text-align:center;line-height:1.5;white-space:pre-line}
 .fam-badge{position:absolute;left:8px;top:8px;background:rgba(20,18,16,.78);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
 .fam-cnt{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.92);color:#1b1916;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px}
 .fam-body{padding:11px 12px 13px}
@@ -116,7 +121,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 .row-list{display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:760px){.row-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .row-card{display:flex;gap:11px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:11px 12px}
-.row-thumb{width:54px;height:54px;border-radius:10px;background:var(--mat);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--sub);text-align:center}
+.row-thumb{width:54px;height:54px;border-radius:10px;background:var(--mat);overflow:hidden;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--sub);text-align:center;white-space:pre-line}
 .row-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .row-thumb.has-photo{cursor:pointer;border:1px solid var(--line)}
 .row-thumb.has-photo:active{transform:scale(.96)}
@@ -129,7 +134,9 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 .row-foot{display:flex;justify-content:space-between;align-items:center;margin-top:5px;gap:8px}
 .row-price{font-size:12.5px;font-weight:800}
 .row-price.none{color:var(--sub);font-weight:500}
+.row-links{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
 .row-link{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--accent);border:1px solid var(--line);border-radius:7px;padding:4px 9px;background:var(--accent-soft);flex-shrink:0;white-space:nowrap}
+.row-nolink{font-size:11px;color:var(--sub);user-select:text}
 
 .more-btn{display:block;width:100%;margin-top:14px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:700;text-align:center}
 
@@ -153,29 +160,18 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 </head>
 <body>
 
-<nav class="brandbar">
-  <div class="brandbar-in">
-    <button class="btab active">오메가<span>2,602</span></button>
-    <button class="btab" disabled>까르띠에<span>추후</span></button>
-    <button class="btab" disabled>롤렉스<span>추후</span></button>
-    <button class="btab" disabled>IWC<span>추후</span></button>
-    <button class="btab" disabled>그랜드세이코<span>추후</span></button>
-  </div>
+<nav class="brandbar" aria-label="브랜드 전환">
+  <div class="brandbar-in" id="brandBar" role="tablist"></div>
 </nav>
 
 <main class="wrap">
   <!-- HOME VIEW -->
   <section id="viewHome">
     <div class="hero">
-      <div class="kicker">OMEGA MASTER CATALOGUE</div>
-      <h1>오메가 전체 도감</h1>
-      <p class="hero-sub">8대 계보 · 121개 하위 라인 · 총 2,602개 레퍼런스 DB 이식 완료.<br>아래에서 계보를 누르거나 번호·키워드로 바로 찾아보세요.</p>
-      <div class="stats">
-        <span class="stat"><b>8</b> 계보</span>
-        <span class="stat"><b>121</b> 하위 라인</span>
-        <span class="stat"><b>2,602</b> 모델</span>
-        <span class="stat"><b>295장</b> 실물 사진</span>
-      </div>
+      <div class="kicker" id="heroKicker">OMEGA MASTER CATALOGUE</div>
+      <h1 id="heroTitle">오메가 전체 도감</h1>
+      <p class="hero-sub" id="heroSub"></p>
+      <div class="stats" id="heroStats"></div>
       <div class="search-box">
         <span class="search-ico">🔍</span>
         <input id="qInput" type="search" placeholder="예: 145.022, 아워 비전, 4878, 파이팬, 1972…">
@@ -183,9 +179,7 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
     </div>
 
     <div id="famGrid" class="fam-grid"></div>
-    <div class="footnote">
-      <b>도감 안내</b> · <b>2,602개 전체 링크 활성화</b> + 검증된 실물 사진 <b>295장 내장</b>. 외부 이미지 차단 문제를 피하기 위해 실물 사진은 도감 안에 직접 담았고, 모든 카드의 링크 버튼(TOKEI INDEX ↗ · Chrono24 ↗ · 파이어키즈 ↗ 등)을 누르면 해당 레퍼런스의 실제 페이지가 새 탭으로 바로 열립니다.
-    </div>
+    <div class="footnote" id="footNote"></div>
   </section>
 
   <!-- SEARCH VIEW -->
@@ -248,68 +242,167 @@ button{border:0;background:none;cursor:pointer;padding:0;text-align:inherit}
 </div>
 
 <script>
-const D = window.OMEGA_DATA;
-const FAM = D.fam;
-const SUB = D.sub;
-const ROWS = D.rows; // [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul]
-const SUB_PHOTOS = D.subPhotos || {};
-const ROW_PHOTOS = D.rowPhotos || {}; // row[12] URL → local per-row thumbnail
-
-const SUB_MAP = {};
-SUB.forEach(s => SUB_MAP[s.k] = s);
-const BY_SUB = {};
-const BY_FAM = {};
-ROWS.forEach((row, i) => {
-  row._idx = i;
-  const s = row[0];
-  (BY_SUB[s] ||= []).push(row);
-  const f = SUB_MAP[s]?.f;
-  if (f) (BY_FAM[f] ||= []).push(row);
-});
-
-const SUB_BY_FAM = {};
-SUB.forEach(s => (SUB_BY_FAM[s.f] ||= []).push(s));
-
-const SUBS_WITH_ROW_PHOTOS = {};
-ROWS.forEach(row => { if (ROW_PHOTOS[row[12]]) SUBS_WITH_ROW_PHOTOS[row[0]] = true; });
-function hasPhotosForSub(skey) {
-  return !!(SUB_PHOTOS[skey]?.length || SUBS_WITH_ROW_PHOTOS[skey]);
-}
-
-// First local photo per subline (for thumbnails)
-function thumbForSub(s) {
-  const arr = SUB_PHOTOS[s];
-  return arr && arr.length ? arr[0].img : '';
-}
-function fmtPrice(p, pk) {
-  if (!p || p <= 0) return null;
-  const s = p >= 10000 ? (p/10000).toFixed(1) + '억' : p.toLocaleString('ko-KR') + '만 원';
-  return pk ? s + ' (' + pk + ')' : s;
-}
+'use strict';
+/* ============================================================================
+   시계 마스터 도감 — 멀티브랜드 (오메가 · 롤렉스 · 앞으로 더)
+   데이터 형식 (omega-data.js / rolex-data.js 공통):
+     { fam:[{id,name,star,yr,d,hero,no?}], sub:[{id,k,f,name,yr,mv,sz,wr,ft,ca}],
+       rows:[[s,r,n,c,m,b,z,cal,y,yt,p,pk,u,ul, u2?,ul2?,lo?,q?,yk?,ck?,ph?]],
+       subPhotos:{subKey:[{img,label,ref,year,price}]}, rowPhotos:{url:'img/...jpg'} }
+   ============================================================================ */
 
 const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+/* ── 브랜드 레지스트리 ──────────────────────────────────────────────────────
+   새 브랜드(까르띠에 · IWC · 그랜드세이코 …) 추가 방법:
+     ① <head>에 brand-data.js를 불러오는 script 태그 한 줄
+     ② 아래 BRANDS 배열에 항목 하나 추가
+   → 상단 탭 · 홈 계보 · 검색 · 사진 · 라이트박스가 전부 자동으로 붙는다.   */
+const BRANDS = [
+  {
+    id: 'omega', label: '오메가', data: window.OMEGA_DATA,
+    kicker: 'OMEGA MASTER CATALOGUE', title: '오메가 전체 도감',
+    theme: '#9e1923',
+    placeholder: '예: 145.022, 아워 비전, 4878, 파이팬, 1972…',
+    linksHint: 'TOKEI INDEX ↗ · Chrono24 ↗ · 파이어키즈 ↗ 등',
+  },
+  {
+    id: 'rolex', label: '롤렉스', data: window.ROLEX_DATA,
+    kicker: 'ROLEX MASTER CATALOGUE', title: '롤렉스 전체 도감',
+    theme: '#1a6b45',
+    placeholder: '예: 5513, 서브마리너, 126500LN, 데이토나, 40mm…',
+    linksHint: 'TOKEI INDEX ↗ · 파이어키즈 ↗ · 스위트로드 ↗ 등',
+  },
+];
+const SOON_BRANDS = ['까르띠에', 'IWC', '그랜드세이코'];
+
+/* ── 현재 브랜드 인덱스 ─────────────────────────────────────────────────── */
+let brand = null;
 let curFam = null, curSub = null, curList = [], curShown = 0;
 let searchList = [], searchShown = 0;
 const PAGE = 50;
 
+function photoOf(rowPhotos, row) {
+  return rowPhotos[row[12]] || (row[14] ? (rowPhotos[row[14]] || '') : '') || '';
+}
+function photoUrls(rowPhotos, row) {
+  const out = [];
+  if (row[12] && rowPhotos[row[12]]) out.push(row[12]);
+  if (row[14] && rowPhotos[row[14]]) out.push(row[14]);
+  return out;
+}
+
+function buildBrand(def) {
+  const d = def.data || {};
+  const fam = d.fam || [], sub = d.sub || [], rows = d.rows || [];
+  const subPhotos = d.subPhotos || {}, rowPhotos = d.rowPhotos || {};
+  const subMap = {}, subByFam = {}, bySub = {}, byFam = {}, subsWithRowPhotos = {};
+  sub.forEach(s => {
+    subMap[s.k] = s;
+    (subByFam[s.f] = subByFam[s.f] || []).push(s);
+  });
+  rows.forEach(row => {
+    (bySub[row[0]] = bySub[row[0]] || []).push(row);
+    const sf = subMap[row[0]];
+    if (sf) (byFam[sf.f] = byFam[sf.f] || []).push(row);
+    if (photoOf(rowPhotos, row)) subsWithRowPhotos[row[0]] = true;
+  });
+  let subPhotoCount = 0;
+  Object.keys(subPhotos).forEach(k => { subPhotoCount += (subPhotos[k] || []).length; });
+  const seen = {};
+  let rowPhotoCount = 0;
+  rows.forEach(row => {
+    photoUrls(rowPhotos, row).forEach(u => {
+      const p = rowPhotos[u];
+      if (p && !seen[p]) { seen[p] = true; rowPhotoCount++; }
+    });
+  });
+  return {
+    def, fam, sub, rows, subPhotos, rowPhotos, subMap, subByFam, bySub, byFam,
+    subsWithRowPhotos, subPhotoCount, rowPhotoCount,
+    photoCount: subPhotoCount + rowPhotoCount,
+  };
+}
+
+function hasPhotosForSub(k) {
+  return !!(brand.subPhotos[k] && brand.subPhotos[k].length || brand.subsWithRowPhotos[k]);
+}
+function thumbForSub(k) {
+  const arr = brand.subPhotos[k];
+  return arr && arr.length ? arr[0].img : '';
+}
+
+function fmtPrice(p, pk) {
+  if (!p || p <= 0) return null;
+  const s = p >= 10000 ? (p / 10000).toFixed(1) + '억' : p.toLocaleString('ko-KR') + '만 원';
+  return pk ? s + ' (' + pk + ')' : s;
+}
+
+/* ── 상단 브랜드 탭 ─────────────────────────────────────────────────────── */
+function renderBrandBar() {
+  const bar = $('brandBar');
+  bar.innerHTML = '';
+  BRANDS.forEach(def => {
+    const on = brand && brand.def.id === def.id;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btab' + (on ? ' active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.innerHTML = esc(def.label) + '<span>' + (def.data && def.data.rows ? def.data.rows.length.toLocaleString('ko-KR') : '') + '</span>';
+    b.onclick = () => switchBrand(def.id);
+    bar.appendChild(b);
+  });
+  SOON_BRANDS.forEach(name => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btab';
+    b.disabled = true;
+    b.innerHTML = esc(name) + '<span>추후</span>';
+    bar.appendChild(b);
+  });
+}
+
+function applyTheme(def) {
+  document.documentElement.setAttribute('data-brand', def.id);
+  const tc = $('themeColor');
+  if (tc) tc.setAttribute('content', def.theme || '#9e1923');
+}
+
+/* ── 홈 (히어로 + 계보 그리드) ──────────────────────────────────────────── */
+function renderHero() {
+  const def = brand.def;
+  const nFam = brand.fam.length, nSub = brand.sub.length, nRows = brand.rows.length, nPhotos = brand.photoCount;
+  $('heroKicker').textContent = def.kicker;
+  $('heroTitle').textContent = def.title;
+  $('heroSub').innerHTML = `${nFam}대 계보 · ${nSub}개 하위 라인 · 총 ${nRows.toLocaleString('ko-KR')}개 레퍼런스 DB 이식 완료.<br>아래에서 계보를 누르거나 번호·키워드로 바로 찾아보세요.`;
+  $('heroStats').innerHTML = `<span class="stat"><b>${nFam}</b> 계보</span><span class="stat"><b>${nSub}</b> 하위 라인</span><span class="stat"><b>${nRows.toLocaleString('ko-KR')}</b> 모델</span><span class="stat"><b>${nPhotos.toLocaleString('ko-KR')}장</b> 실물 사진</span>`;
+  $('qInput').setAttribute('placeholder', def.placeholder || '번호·이름·키워드 검색');
+  $('footNote').innerHTML = `<b>도감 안내</b> · <b>${nRows.toLocaleString('ko-KR')}개 전체 링크 활성화</b> + 검증된 실물 사진 <b>${nPhotos.toLocaleString('ko-KR')}장 내장</b>. 외부 이미지 차단 문제를 피하기 위해 실물 사진은 도감 안에 직접 담았고, 모든 카드의 링크 버튼(${esc(def.linksHint || 'TOKEI INDEX ↗ 등')})을 누르면 해당 레퍼런스의 실제 페이지가 새 탭으로 바로 열립니다.`;
+}
+
 function renderHome() {
   const grid = $('famGrid');
   grid.innerHTML = '';
-  FAM.forEach(f => {
-    const subs = SUB_BY_FAM[f.id] || [];
-    const cnt = (BY_FAM[f.id] || []).length;
+  brand.fam.forEach(f => {
+    const subs = brand.subByFam[f.id] || [];
+    const cnt = (brand.byFam[f.id] || []).length;
+    const img = f.hero
+      ? `<img src="${esc(f.hero)}" alt="${esc(f.name)}" loading="lazy">`
+      : `<div class="fam-fallback">${(f.no || []).map(esc).join('\n') || esc(f.name)}</div>`;
     const card = document.createElement('button');
     card.className = 'fam-card';
     card.innerHTML = `
       <div class="fam-img-wrap">
-        <img src="${f.hero}" alt="${f.name}" loading="lazy">
+        ${img}
         <span class="fam-badge">${subs.length}개 갈래</span>
-        <span class="fam-cnt">${cnt.toLocaleString()}개</span>
+        <span class="fam-cnt">${cnt.toLocaleString('ko-KR')}개</span>
       </div>
       <div class="fam-body">
-        <h2 class="fam-title">${f.name}</h2>
-        <div class="fam-meta">${f.yr}</div>
-        <div class="fam-stars">${f.star}</div>
+        <h2 class="fam-title">${esc(f.name)}</h2>
+        <div class="fam-meta">${esc(f.yr)}</div>
+        <div class="fam-stars">${esc(f.star)}</div>
       </div>`;
     card.onclick = () => openFamily(f.id);
     grid.appendChild(card);
@@ -320,34 +413,54 @@ function showView(name) {
   $('viewHome').hidden = name !== 'home';
   $('viewSearch').hidden = name !== 'search';
   $('viewDetail').hidden = name !== 'detail';
-  window.scrollTo({top: 0, behavior: 'instant'});
+  if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+/* ── 브랜드 전환 ────────────────────────────────────────────────────────── */
+function switchBrand(id) {
+  if (brand && brand.def.id === id) return;
+  const def = BRANDS.find(b => b.id === id);
+  if (!def) return;
+  brand = buildBrand(def);
+  curFam = null; curSub = null; curList = []; curShown = 0;
+  searchList = []; searchShown = 0;
+  $('qInput').value = ''; $('qInput2').value = '';
+  $('lightbox').hidden = true;
+  $('searchList').innerHTML = '';
+  $('rowList').innerHTML = '';
+  $('subTabs').innerHTML = '';
+  $('photoStrip').innerHTML = '';
+  $('photoStripWrap').hidden = true;
+  applyTheme(def);
+  renderBrandBar();
+  renderHero();
+  renderHome();
+  showView('home');
+}
+
+/* ── 계보 상세 ──────────────────────────────────────────────────────────── */
 function openFamily(fid, skey) {
-  curFam = FAM.find(f => f.id === fid);
+  curFam = brand.fam.find(f => f.id === fid);
   if (!curFam) return;
   $('detailTitle').textContent = curFam.name;
   $('detailDesc').textContent = curFam.d;
-  const subs = SUB_BY_FAM[fid] || [];
-  // Default to first subline that has photos, else first
-  curSub = skey || (subs.find(s => hasPhotosForSub(s.k))?.k) || subs[0]?.k;
+  const subs = brand.subByFam[fid] || [];
+  curSub = skey || (subs.find(s => hasPhotosForSub(s.k)) || {}).k || subs[0]?.k || '__all__';
 
   const tabs = $('subTabs');
   tabs.innerHTML = '';
-  // Add "전체" tab
   const allBtn = document.createElement('button');
   allBtn.className = 'stab' + (curSub === '__all__' ? ' active' : '');
-  allBtn.innerHTML = `전체<b>${(BY_FAM[fid]||[]).length}</b>`;
+  allBtn.innerHTML = `전체<b>${(brand.byFam[fid] || []).length}</b>`;
   allBtn.onclick = () => selectSub('__all__');
   tabs.appendChild(allBtn);
 
   subs.forEach(s => {
-    const cnt = (BY_SUB[s.k] || []).length;
-    const hasP = hasPhotosForSub(s.k);
+    const cnt = (brand.bySub[s.k] || []).length;
     const b = document.createElement('button');
     b.className = 'stab' + (curSub === s.k ? ' active' : '');
     b.dataset.s = s.k;
-    b.innerHTML = `${hasP ? '📷 ' : ''}${s.name}<b>${cnt}</b>`;
+    b.innerHTML = `${hasPhotosForSub(s.k) ? '📷 ' : ''}${esc(s.name)}<b>${cnt}</b>`;
     b.onclick = () => selectSub(s.k);
     tabs.appendChild(b);
   });
@@ -358,19 +471,21 @@ function openFamily(fid, skey) {
 
 function selectSub(skey) {
   curSub = skey;
-  document.querySelectorAll('#subTabs .stab').forEach(b => {
+  const tabs = $('subTabs');
+  for (let i = 0; i < tabs.children.length; i++) {
+    const b = tabs.children[i];
     const isAll = !b.dataset.s && skey === '__all__';
     b.classList.toggle('active', isAll || b.dataset.s === skey);
-  });
+  }
 
-  // Render verified photo strip
+  // 검증된 실물 사진 스트립 (subPhotos)
   let photos = [];
   if (skey === '__all__') {
-    (SUB_BY_FAM[curFam.id] || []).forEach(s => {
-      if (SUB_PHOTOS[s.k]) photos = photos.concat(SUB_PHOTOS[s.k]);
+    (brand.subByFam[curFam.id] || []).forEach(s => {
+      if (brand.subPhotos[s.k]) photos = photos.concat(brand.subPhotos[s.k]);
     });
   } else {
-    photos = SUB_PHOTOS[skey] || [];
+    photos = brand.subPhotos[skey] || [];
   }
   const wrap = $('photoStripWrap');
   if (photos.length) {
@@ -381,7 +496,7 @@ function selectSub(skey) {
     photos.forEach(ph => {
       const pc = document.createElement('div');
       pc.className = 'pcard';
-      pc.innerHTML = `<img src="${ph.img}" alt="${ph.label}"><div class="pcard-info"><div class="pcard-title">${ph.label}</div><div class="pcard-sub">${ph.year} · ${ph.price}</div></div>`;
+      pc.innerHTML = `<img src="${esc(ph.img)}" alt="${esc(ph.label)}"><div class="pcard-info"><div class="pcard-title">${esc(ph.label)}</div><div class="pcard-sub">${esc(ph.year)} · ${esc(ph.price)}</div></div>`;
       pc.onclick = () => openLightbox(ph);
       strip.appendChild(pc);
     });
@@ -389,28 +504,30 @@ function selectSub(skey) {
     wrap.hidden = true;
   }
 
-  // Build rows
-  curList = skey === '__all__' ? [...(BY_FAM[curFam.id] || [])] : [...(BY_SUB[skey] || [])];
+  curList = skey === '__all__' ? [...(brand.byFam[curFam.id] || [])] : [...(brand.bySub[skey] || [])];
   applySortAndRender(true);
 }
 
 function sortRows(arr, mode) {
   arr.sort((a, b) => {
-    if (mode === 'yr_asc') return (a[8]||9999) - (b[8]||9999) || a[1].localeCompare(b[1]);
-    if (mode === 'yr_desc') return (b[8]||0) - (a[8]||0) || a[1].localeCompare(b[1]);
-    if (mode === 'pr_asc') return (a[10]||999999) - (b[10]||999999);
-    if (mode === 'pr_desc') return (b[10]||0) - (a[10]||0);
+    if (mode === 'yr_asc') return (a[8] || 9999) - (b[8] || 9999) || String(a[1]).localeCompare(String(b[1]));
+    if (mode === 'yr_desc') return (b[8] || 0) - (a[8] || 0) || String(a[1]).localeCompare(String(b[1]));
+    if (mode === 'pr_asc') return (a[10] || 999999) - (b[10] || 999999);
+    if (mode === 'pr_desc') return (b[10] || 0) - (a[10] || 0);
     return 0;
   });
 }
 
 function makeRowCard(row) {
-  const [s, r, n, c, m, b, z, cal, y, yt, p, pk, u, ul] = row;
-  const subName = SUB_MAP[s]?.name || '';
-  const rowPhoto = ROW_PHOTOS[u] || '';
+  const s = row[0], r = row[1], n = row[2], c = row[3], m = row[4], b = row[5], z = row[6], cal = row[7];
+  const y = row[8], yt = row[9], p = row[10], pk = row[11], u = row[12], ul = row[13];
+  const u2 = row[14], ul2 = row[15];
+  const subName = (brand.subMap[s] && brand.subMap[s].name) || '';
+  const rowPhoto = photoOf(brand.rowPhotos, row);
   const thumb = rowPhoto || thumbForSub(s);
   const priceText = fmtPrice(p, pk);
-  const tags = [c, m, z ? z+'mm' : '', cal ? 'Cal.'+cal : ''].filter(Boolean).join(' · ');
+  const size = z ? (/(mm|cm)$/i.test(String(z)) ? z : z + 'mm') : '';
+  const tags = [c, m, size, cal ? 'Cal.' + cal : ''].filter(Boolean).join(' · ');
 
   const card = document.createElement('div');
   card.className = 'row-card';
@@ -422,7 +539,7 @@ function makeRowCard(row) {
     th.appendChild(im);
     if (rowPhoto) {
       th.classList.add('has-photo');
-      th.onclick = () => openLightbox({img: rowPhoto, label: `${r}${n ? ' · ' + n : ''}`, ref: r, year: yt || String(y || ''), price: priceText || '시세 미확인'});
+      th.onclick = () => openLightbox({ img: rowPhoto, label: `${r}${n ? ' · ' + n : ''}`, ref: r, year: yt || String(y || ''), price: priceText || '시세 미확인' });
     }
   } else {
     th.textContent = (y || '') + '\n' + subName.slice(0, 2);
@@ -430,13 +547,14 @@ function makeRowCard(row) {
   const main = document.createElement('div');
   main.className = 'row-main';
   main.innerHTML = `
-    <div class="row-top"><span class="row-ref">${r}</span><span class="row-yr">${yt || y}</span></div>
-    <div class="row-name">${n || subName}</div>
-    ${tags ? `<div class="row-tags">${tags}</div>` : `<div class="row-tags">${subName}</div>`}
+    <div class="row-top"><span class="row-ref">${esc(r)}</span><span class="row-yr">${esc(yt || y)}</span></div>
+    <div class="row-name">${esc(n || subName)}</div>
+    ${tags ? `<div class="row-tags">${esc(tags)}</div>` : `<div class="row-tags">${esc(subName)}</div>`}
     <div class="row-foot">
-      <span class="row-price${priceText ? '' : ' none'}">${priceText || '시세 미확인'}</span>
+      <span class="row-price${priceText ? '' : ' none'}">${esc(priceText || '시세 미확인')}</span>
+      <span class="row-links"></span>
     </div>`;
-  const foot = main.querySelector('.row-foot');
+  const links = main.querySelector('.row-links');
   if (u) {
     const a = document.createElement('a');
     a.className = 'row-link';
@@ -444,16 +562,25 @@ function makeRowCard(row) {
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     a.textContent = (ul || '바로 보기') + ' ↗';
-    foot.appendChild(a);
-  } else {
-    const tag = document.createElement('span');
-    tag.style.fontSize = '11px';
-    tag.style.color = 'var(--sub)';
-    tag.style.userSelect = 'text';
-    tag.textContent = ul || '참고 DB';
-    foot.appendChild(tag);
+    links.appendChild(a);
   }
-  card.append(th, main);
+  if (u2) {
+    const a2 = document.createElement('a');
+    a2.className = 'row-link';
+    a2.href = u2;
+    a2.target = '_blank';
+    a2.rel = 'noopener noreferrer';
+    a2.textContent = (ul2 || '매물') + ' ↗';
+    links.appendChild(a2);
+  }
+  if (!u && !u2) {
+    const tag = document.createElement('span');
+    tag.className = 'row-nolink';
+    tag.textContent = ul || '참고 DB';
+    links.appendChild(tag);
+  }
+  card.appendChild(th);
+  card.appendChild(main);
   return card;
 }
 
@@ -463,26 +590,28 @@ function applySortAndRender(reset) {
     curShown = 0;
     $('rowList').innerHTML = '';
   }
-  const label = curSub === '__all__' ? curFam.name + ' 전체' : (SUB_MAP[curSub]?.name || '');
-  $('listTitle').innerHTML = `${label} <span>${curList.length.toLocaleString()}개</span>`;
+  const label = curSub === '__all__' ? (curFam.name + ' 전체') : ((brand.subMap[curSub] && brand.subMap[curSub].name) || '');
+  $('listTitle').innerHTML = `${esc(label)} <span>${curList.length.toLocaleString('ko-KR')}개</span>`;
   const slice = curList.slice(curShown, curShown + PAGE);
   slice.forEach(r => $('rowList').appendChild(makeRowCard(r)));
   curShown += slice.length;
   const more = $('rowMore');
   more.hidden = curShown >= curList.length;
-  if (!more.hidden) more.textContent = `더 보기 (${curShown} / ${curList.length.toLocaleString()})`;
+  if (!more.hidden) more.textContent = `더 보기 (${curShown} / ${curList.length.toLocaleString('ko-KR')})`;
 }
 
+/* ── 검색 (현재 브랜드 전체 범위) ───────────────────────────────────────── */
 function runSearch(q) {
   const norm = q.trim().toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
   if (!norm) { showView('home'); return; }
-  searchList = ROWS.filter(row => {
-    const hay = (row[1] + row[2] + row[3] + (SUB_MAP[row[0]]?.name||'') + row[9] + row[7]).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+  searchList = brand.rows.filter(row => {
+    const subName = (brand.subMap[row[0]] && brand.subMap[row[0]].name) || '';
+    const hay = (String(row[1]) + row[2] + row[3] + subName + row[9] + (row[7] || '') + (row[4] || '')).toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
     return hay.includes(norm);
   });
   searchShown = 0;
   $('searchList').innerHTML = '';
-  $('searchTitle').innerHTML = `"${q.trim()}" 검색 <span>${searchList.length.toLocaleString()}개</span>`;
+  $('searchTitle').innerHTML = `"${esc(q.trim())}" 검색 <span>${searchList.length.toLocaleString('ko-KR')}개</span>`;
   $('qInput2').value = q;
   showView('search');
   appendSearch();
@@ -493,9 +622,10 @@ function appendSearch() {
   searchShown += slice.length;
   const more = $('searchMore');
   more.hidden = searchShown >= searchList.length;
-  if (!more.hidden) more.textContent = `더 보기 (${searchShown} / ${searchList.length.toLocaleString()})`;
+  if (!more.hidden) more.textContent = `더 보기 (${searchShown} / ${searchList.length.toLocaleString('ko-KR')})`;
 }
 
+/* ── 라이트박스 ─────────────────────────────────────────────────────────── */
 function openLightbox(ph) {
   $('lbImg').src = ph.img;
   $('lbTitle').textContent = ph.label;
@@ -503,7 +633,7 @@ function openLightbox(ph) {
   $('lbPrice').textContent = ph.price;
   $('lightbox').hidden = false;
 }
-$('lbClose').onclick = () => $('lightbox').hidden = true;
+$('lbClose').onclick = () => { $('lightbox').hidden = true; };
 $('lightbox').onclick = e => { if (e.target === $('lightbox')) $('lightbox').hidden = true; };
 
 $('backHome').onclick = () => showView('home');
@@ -516,7 +646,7 @@ let timer;
 $('qInput').oninput = e => {
   clearTimeout(timer);
   const v = e.target.value;
-  if (!v.trim()) return;
+  if (!v.trim()) { showView('home'); return; }
   timer = setTimeout(() => runSearch(v), 220);
 };
 $('qInput2').oninput = e => {
@@ -526,7 +656,8 @@ $('qInput2').oninput = e => {
   timer = setTimeout(() => runSearch(v), 220);
 };
 
-renderHome();
+/* ── 시작 ───────────────────────────────────────────────────────────────── */
+switchBrand(BRANDS[0].id);
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "name": "오메가 전체 도감",
-  "short_name": "오메가 도감",
+  "name": "시계 도감",
+  "short_name": "시계 도감",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
